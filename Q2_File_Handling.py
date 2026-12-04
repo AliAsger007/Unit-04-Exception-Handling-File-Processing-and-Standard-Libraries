@@ -1,0 +1,17 @@
+from pathlib import Path
+path = Path(__file__).with_name("student.txt")
+file = open(path, "w", encoding="utf-8")
+file.write(input("Student name: ") + ", " + input("Roll number: ") + "\n")
+file.close()
+file = open(path, "r", encoding="utf-8")
+print("Contents:", file.read())
+file.close()
+file = open(path, "a", encoding="utf-8")
+file.write(input("Additional student name: ") + ", " + input("Roll number: ") + "\n")
+file.close()
+file = open(path, "r", encoding="utf-8")
+for line in file:
+    print(line.strip())
+file.seek(0)
+print("All lines:", file.readlines())
+file.close()
